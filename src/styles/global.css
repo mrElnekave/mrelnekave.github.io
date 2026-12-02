@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --text: #20242a;
+  --muted: #5d6570;
+  --border: #dfe3e8;
+  --link: #174a7e;
+  --surface: #f6f7f8;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #15181c;
+  --text: #e8ebef;
+  --muted: #a7b0bb;
+  --border: #343a42;
+  --link: #9dc9f4;
+  --surface: #1d2228;
+}
+
+html {
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.site-shell {
+  width: min(100% - 2.5rem, 48rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-name {
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+main {
+  padding-block: 3.25rem 5rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+h2 {
+  margin-bottom: 1.15rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1.075rem;
+  line-height: 1.4;
+}
+
+.subtitle,
+.muted,
+.project-date {
+  color: var(--muted);
+}
+
+.subtitle {
+  margin-bottom: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.section {
+  margin-top: 3rem;
+}
+
+.project-list,
+.news-list {
+  display: grid;
+  gap: 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-card p {
+  margin-bottom: 0.45rem;
+}
+
+.project-date {
+  font-size: 0.875rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.tag {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.08rem 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.7rem;
+}
+
+.notice {
+  margin-block: 1.5rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--link);
+  background: var(--surface);
+}
+
+.prose {
+  max-width: 68ch;
+}
+
+.prose > * + * {
+  margin-top: 1rem;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const featuredProjects = (await getCollection("projects"))
+  .filter((project) => project.data.featured)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout
+  title="Yamm Elnekave | Computer Science"
+  description="Research in cryptography, verifiable machine learning, and cryptographic systems."
+>
+  <section aria-labelledby="intro-heading">
+    <h1 id="intro-heading">Yamm Elnekave</h1>
+    <p class="subtitle">M.S. Student in Computer Science, UCLA</p>
+    <p>
+      I am a Computer Science Master's student at UCLA advised by Prof. Rafail
+      Ostrovsky, applying to CS Ph.D. programs for Fall 2027. My research focuses
+      on theoretical and applied cryptography, verifiable machine learning
+      inference, pseudorandom codes, and cryptographic systems.
+    </p>
+    <nav class="links-bar" aria-label="Professional links">
+      <a href="/cv.pdf">CV</a>
+      <a href="https://github.com/mrElnekave">GitHub</a>
+      <a href="https://scholar.google.com/">Google Scholar</a>
+      <a href="mailto:elnekave.yamm@gmail.com">Email</a>
+    </nav>
+  </section>
+
+  <section class="section" aria-labelledby="research-heading">
+    <h2 id="research-heading">Selected Research &amp; Projects</h2>
+    <ul class="project-list">
+      {
+        featuredProjects.map((project) => (
+          <li class="project-card">
+            <h3>
+              <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+            </h3>
+            <p>{project.data.summary}</p>
+            <div class="tags" aria-label="Project tags">
+              {project.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p><a href="/projects/">View all projects</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="news-heading">
+    <h2 id="news-heading">News</h2>
+    <ul class="news-list">
+      <li><time datetime="2026-12">Dec 2026</time> — Applying to CS Ph.D. programs for Fall 2027.</li>
+    </ul>
+  </section>
+</BaseLayout>
