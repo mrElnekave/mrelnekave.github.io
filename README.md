@@ -45,4 +45,6 @@ Replace the placeholder PDF before publishing your CV.
 
 Pushes to `main` build and deploy the site to GitHub Pages through
 `.github/workflows/deploy.yml`. The configured site URL is
-`https://mrelnekave.github.io`.
+`https://mrelnekave.github.io`. In the repository's Pages settings, set the
+deployment source to **GitHub Actions**; building the repository directly with
+Jekyll fails because it attempts to parse Astro source files.
