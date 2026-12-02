@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${project.data.title} | Yamm Elnekave`}>
+  <article>
+    <p class="project-date">
+      <time datetime={project.data.date.toISOString()}>
+        {project.data.date.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+        })}
+      </time>
+    </p>
+    <h1>{project.data.title}</h1>
+    <p class="muted">{project.data.summary}</p>
+    <div class="tags" aria-label="Project tags">
+      {project.data.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+    </div>
+    <div class="project-links">
+      {project.data.repoUrl && <a href={project.data.repoUrl}>Repository</a>}
+      {project.data.paperUrl && <a href={project.data.paperUrl}>Paper</a>}
+    </div>
+    <p class="notice">Full write-up coming soon.</p>
+    <div class="prose">
+      <Content />
+    </div>
+    <p><a href="/projects/">← All projects</a></p>
+  </article>
+</BaseLayout>

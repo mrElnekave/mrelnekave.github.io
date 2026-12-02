@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Projects | Yamm Elnekave" description="Research and project write-ups.">
+  <h1>Projects</h1>
+  <p class="muted">Research and systems work in cryptography and machine learning.</p>
+  <ul class="project-list">
+    {
+      projects.map((project) => (
+        <li class="project-card">
+          <p class="project-date">
+            <time datetime={project.data.date.toISOString()}>
+              {project.data.date.toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+              })}
+            </time>
+          </p>
+          <h2>
+            <a href={`/projects/${project.id}/`}>{project.data.title}</a>
+          </h2>
+          <p>{project.data.summary}</p>
+          <div class="tags" aria-label="Project tags">
+            {project.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
